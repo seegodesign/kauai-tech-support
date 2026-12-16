@@ -97,7 +97,6 @@ h1 em::after {
 .pricing, .contact-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   border-radius: 1.6rem;
   padding: clamp(1.4rem, 5vw, 4rem);
