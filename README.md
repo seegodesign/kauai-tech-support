@@ -1,4 +1,4 @@
-# Kauaʻi Tech Support
+# Kauai Tech Support
 
 A static, responsive Astro one-pager for [kauaitechsupport.com](https://kauaitechsupport.com).
 
