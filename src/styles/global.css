@@ -1,0 +1,185 @@
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+
+:root {
+  --paper: #fffbf2;
+  --pine: #103f39;
+  --teal: #08746a;
+  --muted: #405d56;
+  --line: #d8e1d5;
+  --display: 'Fraunces Variable', Georgia, serif;
+  font: 1.0625rem/1.6 'DM Sans Variable', sans-serif;
+  color: var(--pine);
+  background: var(--paper);
+  scroll-padding-top: 2rem;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+a { color: inherit; text-underline-offset: .22em }
+a:focus-visible { outline: 4px solid #e28732; outline-offset: 5px }
+svg, img { display: block; flex-shrink: 0 }
+p { color: var(--muted) }
+h1, h2 { font: 480 clamp(2rem, 3.8vw, 3.25rem)/1.12 var(--display); letter-spacing: -.045em }
+h3 { font-size: 1.22rem; letter-spacing: -.035em; line-height: 1.25; margin-bottom: .55rem }
+em { color: var(--teal); font-weight: 440 }
+.wrap { width: min(88%, 1200px); margin-inline: auto }
+.skip-link { position: absolute; top: -10rem; left: 1rem; background: white; padding: 1rem }
+.skip-link:focus { top: 1rem; z-index: 2 }
+.site-header, nav, .brand, .header-contact, .button, .promise, .site-footer {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.site-header, .site-footer { justify-content: space-between; padding-block: 1.35rem }
+.site-header { border-bottom: 1px solid var(--line) }
+.site-header a, .button, .footer-brand { text-decoration: none }
+.brand, .footer-brand { font: 630 1.4rem/1.1 var(--display); letter-spacing: -.045em }
+nav { gap: clamp(1rem, 3vw, 2.6rem); font-size: .96rem; font-weight: 570 }
+nav a:hover, .service-footnote a:hover { color: var(--teal); text-decoration: underline }
+.header-contact { border: 1.5px solid var(--pine); padding: .6rem 1.12rem; border-radius: 3rem }
+.hero {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  align-items: center;
+  gap: 3%;
+  padding-block: clamp(2.4rem, 4.4vw, 4rem);
+}
+h1 { font-size: clamp(3rem, 6.55vw, 5.35rem); line-height: 1.01; letter-spacing: -.055em }
+h1 em { position: relative; display: inline-block }
+h1 em::after {
+  content: '';
+  position: absolute;
+  inset: 103% 0 auto 1%;
+  height: .16em;
+  border-top: .056em solid #efa052;
+  border-radius: 50%;
+  transform: rotate(-1.8deg);
+}
+.hero-description { margin: 2rem 0 1.55rem; max-width: 24em; font-size: clamp(1.05rem, 1.5vw, 1.22rem) }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  background: var(--pine);
+  color: white;
+  padding: .93rem 1.6rem;
+  font-size: 1.12rem;
+  font-weight: 650;
+  border-radius: 3rem;
+}
+.button:hover { background: var(--teal) }
+.island-desk { width: 100%; height: auto }
+.reassurance { background: #e2f0e8 }
+.reassurance-inner { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 1.6rem }
+.reassurance-inner span { display: flex; align-items: center; justify-content: center; gap: .7rem; font-weight: 600 }
+.reassurance-inner span + span { border-left: 1px solid #b2cec0 }
+.reassurance svg { width: 1.5rem; height: 1.5rem; color: var(--teal) }
+
+.section, .approach { padding-block: clamp(3.5rem, 7vw, 6rem) }
+.section-intro, .service-footnote { text-align: center }
+.section-intro p { margin-top: .8rem; font-size: 1.08rem }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-block: 2.4rem 1.8rem }
+.service-card { padding: clamp(1.3rem, 2.3vw, 2rem); background: #fffefa; border: 1px solid var(--line); border-radius: 1.2rem }
+.service-icon { display: grid; place-items: center; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; background: #ddf1e8; margin-bottom: 1.3rem }
+.service-card:nth-child(3n+2) .service-icon { background: #ffebc8; color: #915021 }
+.service-card:nth-child(3n) .service-icon { background: #dceef3; color: #205c6f }
+.service-footnote a { font-weight: 700; color: var(--teal) }
+.approach { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; border-top: 1px solid var(--line) }
+.approach h2 { font-size: clamp(2rem, 3.15vw, 2.85rem) }
+.approach-message p, .promise { margin-top: 1.1rem }
+.promise { font-weight: 650; color: var(--teal) }
+.steps { background: #e2f0e8; border-radius: 1.5rem; padding: clamp(1.35rem, 3vw, 2.5rem) }
+.steps ol { list-style: none; padding: 0 }
+.steps li { display: flex; gap: 1rem }
+.steps li + li { border-top: 1px solid #bdd6c9; padding-top: 1.3rem; margin-top: 1.3rem }
+.step-number { font: italic 450 1.65rem/1 var(--display); color: var(--teal) }
+.header-contact { font-size: .95rem; font-weight: 600 }
+.pricing, .contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  border-radius: 1.6rem;
+  padding: clamp(1.4rem, 5vw, 4rem);
+}
+.pricing { background: #fff; border: 1.5px solid #74ad9b; margin-bottom: 2rem }
+.pricing p { margin-top: .85rem }
+.pricing a { color: var(--pine); font-weight: 650 }
+.rates { margin: 0 }
+.rates div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: .85rem }
+.rates div + div { border-top: 1px solid #bdd6c9 }
+.rates dt { font-weight: 650; font-size: 1.15rem }
+.rates dd { margin: 0 }
+.rates strong { font: 520 2.1rem/1.15 var(--display); letter-spacing: -.045em }
+.pricing .pricing-minimum { font-size: .9rem; margin-top: .65rem }
+.contact-inner { background: var(--pine); color: var(--paper) }
+.contact-intro p { color: #ebf5ef; margin: 1.1rem 0 1.6rem; font-size: 1.1rem }
+.contact form { background: var(--paper); color: var(--pine); border-radius: 1.1rem; padding: clamp(1rem, 3vw, 2rem) }
+.contact fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+.form-notice { margin-bottom: 1rem; font-weight: 600 }
+.cf-turnstile { margin-bottom: 1rem; min-height: 140px }
+.contact button:disabled { background: #546862; cursor: not-allowed }
+.contact label { display: block; font-weight: 650; margin-bottom: 1rem }
+.contact input, .contact textarea {
+  display: block;
+  margin-top: .3rem;
+  width: 100%;
+  border: 1px solid #70887f;
+  border-radius: .55rem;
+  padding: .65rem .8rem;
+  font: 400 1rem/1.45 'DM Sans Variable', sans-serif;
+  color: var(--pine);
+  background: white;
+  resize: vertical;
+}
+.contact :is(input, textarea, button):focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
+.contact button { border: 0; cursor: pointer; font-family: inherit }
+.button-light { color: var(--pine); background: #ffbe72 }
+.button-light:hover { background: #ffda9d }
+.site-footer { font-size: .89rem; padding-block: 2rem }
+.footer-brand { font-size: 1.12rem }
+.site-footer p { font: italic 1rem var(--display) }
+
+@media (max-width: 1050px) {
+  .wrap { width: 92% }
+  .reassurance-inner span { font-size: .93rem; padding-inline: .75rem }
+  .service-grid { grid-template-columns: repeat(2, 1fr) }
+  .approach { gap: 4% }
+  .nav-about { display: none }
+}
+@media (max-width: 800px) {
+  .wrap { width: min(89%, 590px) }
+  .site-header { flex-wrap: wrap }
+  nav { order: 3; width: 100%; justify-content: space-around }
+  nav a { padding-block: .5rem }
+  .site-footer p { display: none }
+  .hero, .approach, .pricing, .contact-inner { grid-template-columns: 1fr; gap: 2rem }
+  .hero { padding-block: 2.5rem 1.6rem }
+  h1 { font-size: clamp(2.75rem, 12.8vw, 4.7rem) }
+  .hero-description { margin-block: 1.65rem 1.25rem }
+  .reassurance-inner { grid-template-columns: 1fr; gap: .85rem; justify-items: start }
+  .reassurance-inner span + span { border: 0 }
+  .reassurance-inner span { font-size: 1rem; padding: 0 }
+  .site-footer { flex-wrap: wrap; justify-content: center }
+  .contact-inner { padding: 1rem }
+  .contact-intro { padding: 1rem .4rem 0 }
+}
+@media (max-width: 600px) {
+  .site-header { padding-block: 1rem }
+  .brand { gap: .4rem; font-size: 1.2rem }
+  .brand-light { display: block; font: 600 .84rem/1.25 'DM Sans Variable', sans-serif; letter-spacing: -.02em }
+  .brand-mark { width: 2.2rem; height: auto }
+  .header-contact { padding: .58rem .7rem; gap: .4rem; font-size: .88rem }
+  .button { padding-inline: 1.15rem; font-size: 1.05rem }
+  .service-grid { grid-template-columns: 1fr; gap: .85rem; margin-top: 1.65rem }
+  .service-icon { margin-bottom: 1rem }
+  .contact h2 { font-size: clamp(1.55rem, 7vw, 2.2rem) }
+}
+@media (max-width: 370px) {
+  .header-contact svg, .brand-mark { display: none }
+  .button { padding-inline: .85rem; font-size: 1rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .button { transition: background .18s }
+}
