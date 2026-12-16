@@ -281,6 +281,10 @@ const business = {
             </a>
           </div>
           <form action={formEndpoint} method="post">
+            <div class="form-success" role="status" tabindex="-1" hidden>
+              <h3>Thanks for reaching out!</h3>
+              <p>Your message has been received. I’ll be in touch soon.</p>
+            </div>
             {!formEndpoint && (
               <p class="form-notice">
                 Online messages are unavailable. Please call or text (503)
@@ -358,11 +362,45 @@ const business = {
             const form = widget?.closest("form");
             if (form && widget) {
               const notice = form.querySelector<HTMLElement>('[role="alert"]')!;
-              form.addEventListener("submit", (event) => {
-                if (new FormData(form).get("cf-turnstile-response")) return;
+              const success = form.querySelector<HTMLElement>(".form-success")!;
+              const fieldset = form.querySelector<HTMLFieldSetElement>("fieldset")!;
+              const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+              const originalButton = button.innerHTML;
+              form.addEventListener("submit", async (event) => {
                 event.preventDefault();
                 notice.hidden = false;
-                widget.scrollIntoView({ block: "center" });
+                const data = new FormData(form);
+                if (!data.get("cf-turnstile-response")) {
+                  notice.textContent = "Please complete the security check before sending. If it doesn’t load, call or text (503) 866-6935.";
+                  widget.scrollIntoView({ block: "center" });
+                  return;
+                }
+                notice.hidden = true;
+                button.disabled = true;
+                button.textContent = "Sending…";
+                try {
+                  const body = new URLSearchParams();
+                  for (const [key, value] of data) {
+                    if (typeof value === "string") body.append(key, value);
+                  }
+                  const response = await fetch(form.action, {
+                    method: "POST",
+                    headers: { Accept: "application/json" },
+                    body,
+                  });
+                  const result = await response.json();
+                  if (!response.ok || result.ok !== true) throw new Error("Submission failed");
+                  fieldset.hidden = true;
+                  success.hidden = false;
+                  success.focus();
+                } catch {
+                  notice.textContent = "We couldn’t confirm that your message was sent. Please try again or call or text (503) 866-6935.";
+                  notice.hidden = false;
+                  const turnstile = (window as Window & { turnstile?: { reset: (element: HTMLElement) => void } }).turnstile;
+                  if (widget instanceof HTMLElement && turnstile) turnstile.reset(widget);
+                  button.disabled = false;
+                  button.innerHTML = originalButton;
+                }
               });
             }
           </script>
