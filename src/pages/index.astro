@@ -1,0 +1,81 @@
+---
+import Icon from '../components/Icon.astro';
+import IslandDesk from '../components/IslandDesk.astro';
+import '../styles/global.css';
+
+const services = [
+  { icon: 'computer', title: 'Everyday devices', text: 'Friendly help with your computer, smartphone, or tablet. New device? Let’s get you comfortable with it.' },
+  { icon: 'wifi', title: 'Wi-Fi & internet', text: 'Trouble getting connected? Let’s work through slow internet, Wi-Fi issues, and those confusing settings.' },
+  { icon: 'printer', title: 'Printers & smart TVs', text: 'Get your printer printing and your TV playing the shows you love, without all the frustration.' },
+  { icon: 'mail', title: 'Email & accounts', text: 'Help setting up email, organizing your inbox, and getting your accounts working on your devices.' },
+  { icon: 'tools', title: 'Troubleshooting', text: 'Something not working the way it should? I can help figure out what’s going on with your device or software.' },
+  { icon: 'learn', title: 'Learning at your pace', text: 'Patient, one-on-one guidance so you can use your technology with a little more confidence.' },
+];
+const business = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  name: 'Kauaʻi Tech Support', url: 'https://kauaitechsupport.com', telephone: '+1-503-866-6935',
+  description: 'Friendly, patient, in-person tech support with over 20 years of professional technology experience. Home visits on the south, east, and north shores of Kauaʻi.',
+  areaServed: { '@type': 'Place', name: 'South, east, and north shores of Kauaʻi, Hawaiʻi' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#234f46" />
+    <title>Kauaʻi Tech Support | Friendly, Patient Help at Home</title>
+    <meta name="description" content="Friendly, patient tech help at your home on Kauaʻi. Computers, phones, Wi-Fi, printers, and more. Over 20 years of experience. Call (503) 866-6935." />
+    <link rel="canonical" href="https://kauaitechsupport.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kauaʻi Tech Support — A little help. A lot less frustration." />
+    <meta property="og:description" content="Friendly, patient, in-home technology help on the south, east, and north shores of Kauaʻi. No question is too simple." />
+    <meta property="og:url" content="https://kauaitechsupport.com/" />
+    <meta property="og:locale" content="en_US" />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="#" aria-label="Kauaʻi Tech Support home">
+        <svg class="brand-mark" width="41" height="41" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="currentColor"/><path d="M9 19c5-8 9-8 14 0 4 5 7 5 10 0M9 26c5-8 9-8 14 0 4 5 7 5 10 0" stroke="#faf7ef" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Kauaʻi <span class="brand-light">Tech Support</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-services" href="#services">How I can help</a>
+        <a class="nav-about" href="#approach">My approach</a>
+        <a class="header-contact" href="tel:+15038666935"><Icon name="phone" size={17} /><span>(503) 866-6935</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="little-sun" aria-hidden="true">✳</span> A helping hand, right here on Kauaʻi</p>
+          <h1 id="hero-title">A little help.<br />A lot less<br /><em>frustration.</em></h1>
+          <p class="hero-description">Technology doesn’t have to feel overwhelming. I offer friendly, patient tech support in the comfort of your own home.</p>
+          <a class="button" href="tel:+15038666935">Let’s get you unstuck <Icon name="arrow" size={21} /></a>
+          <p class="hero-note">In-person help. At your pace. No question too simple.</p>
+        </div>
+        <div class="hero-art"><IslandDesk /><div class="experience"><span>20+</span><p>years of professional<br />technology experience</p></div></div>
+      </section>
+
+      <div class="reassurance"><div class="wrap reassurance-inner"><span><Icon name="pin" size={19} /> South, east & north Kauaʻi</span><span><Icon name="heart" size={19} /> Especially happy to help seniors</span><span><Icon name="check" size={19} /> Clear explanations, without the jargon</span></div></div>
+
+      <section class="services wrap section" id="services" aria-labelledby="services-title">
+        <div class="section-intro"><p class="eyebrow">Everyday tech, made easier</p><h2 id="services-title">What can I help you with?</h2><p>From the small annoyances to the “I don’t know where to start.”<br class="desktop-break" /> We’ll work through it together.</p></div>
+        <div class="service-grid">{services.map(service => <article class="service-card"><div class="service-icon"><Icon name={service.icon} size={27} /></div><h3>{service.title}</h3><p>{service.text}</p></article>)}</div>
+        <p class="service-footnote">Don’t see your issue here? <a href="tel:+15038666935">Give me a call <span aria-hidden="true">↗</span></a> — let’s talk it through.</p>
+      </section>
+
+      <section class="approach wrap" id="approach" aria-labelledby="approach-title">
+        <div class="approach-message"><p class="eyebrow">A person, not a help desk</p><h2 id="approach-title">Good with technology.<br /><em>Better with patience.</em></h2><p>I have over 20 years of professional technology experience. But helping you feel comfortable matters just as much as getting things working.</p><p>I’m especially happy to help seniors and anyone who finds technology frustrating or overwhelming. You don’t need to know the right words or have anything figured out before you call.</p><div class="promise"><Icon name="heart" size={21} /><span>No question is too simple. Really.</span></div></div>
+        <div class="steps"><p class="eyebrow">A little help is a simple call away</p><ol><li><span class="step-number">01</span><div><h3>Tell me what’s going on</h3><p>Give me a call and describe what you need a hand with. Plain English is perfect.</p></div></li><li><span class="step-number">02</span><div><h3>We’ll find a time to meet</h3><p>We’ll arrange a home visit on the south, east, or north shore of Kauaʻi.</p></div></li><li><span class="step-number">03</span><div><h3>Let’s work through it together</h3><p>I’ll help at your pace, explain as we go, and make room for your questions.</p></div></li></ol></div>
+      </section>
+
+      <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="contact-inner"><span class="contact-sun" aria-hidden="true">✳</span><p class="eyebrow">Your local helping hand</p><h2 id="contact-title">Let’s make technology<br />a little less complicated.</h2><p>Tell me what’s giving you trouble.<br />We’ll take it one step at a time.</p><a class="button button-light" href="tel:+15038666935"><Icon name="phone" size={22} /> (503) 866-6935 <Icon name="arrow" size={21} /></a><p class="contact-location"><Icon name="pin" size={17} /> In-home visits · South, east & north Kauaʻi</p></div></section>
+    </main>
+    <footer class="site-footer wrap"><a class="footer-brand" href="#">Kauaʻi Tech Support</a><p>A little patience goes a long way.</p><span>© {new Date().getFullYear()} Kauaʻi Tech Support</span></footer>
+  </body>
+</html>
