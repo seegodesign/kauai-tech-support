@@ -12,7 +12,7 @@
   font: 1.0625rem/1.6 'DM Sans Variable', sans-serif;
   color: var(--pine);
   background: var(--paper);
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 9rem;
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, ol { margin: 0 }
@@ -25,19 +25,23 @@ h3 { font-size: 1.22rem; letter-spacing: -.035em; line-height: 1.25; margin-bott
 em { color: var(--teal); font-weight: 440 }
 .wrap { width: min(88%, 1200px); margin-inline: auto }
 .skip-link { position: absolute; top: -10rem; left: 1rem; background: white; padding: 1rem }
-.skip-link:focus { top: 1rem; z-index: 2 }
+.skip-link:focus { position: fixed; top: 1rem; z-index: 11 }
 .site-header, nav, .brand, .header-contact, .button, .promise, .site-footer {
   display: flex;
   align-items: center;
   gap: .7rem;
 }
 .site-header, .site-footer { justify-content: space-between; padding-block: 1.35rem }
-.site-header { border-bottom: 1px solid var(--line) }
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line) }
+.site-header::before { content: ''; position: absolute; z-index: -1; inset-block: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--paper); border-bottom: 1px solid var(--line) }
+.site-header.is-scrolled { padding-block: .55rem }
+.site-header.is-scrolled .brand-mark { width: 36px; height: auto }
+.site-header.is-scrolled .header-contact { padding-block: .4rem }
 .site-header a, .button, .footer-brand { text-decoration: none }
 .brand, .footer-brand { font: 630 1.4rem/1.1 var(--display); letter-spacing: -.045em }
-nav { gap: clamp(1rem, 3vw, 2.6rem); font-size: .96rem; font-weight: 570 }
+nav { gap: clamp(1rem, 3vw, 2.6rem); font-size: .96rem; font-weight: 570; white-space: nowrap }
 nav a:hover, .service-footnote a:hover { color: var(--teal); text-decoration: underline }
-.header-contact { border: 1.5px solid var(--pine); padding: .6rem 1.12rem; border-radius: 3rem }
+.header-contact { border: 1.5px solid var(--pine); padding: .6rem 1.12rem; border-radius: 3rem; white-space: nowrap; flex-shrink: 0 }
 .header-phone-mobile { display: none }
 .hero {
   display: grid;
@@ -113,16 +117,14 @@ h1 em::after {
   border-radius: 1.6rem;
   padding: clamp(1.4rem, 5vw, 4rem);
 }
-.pricing { background: #fff; border: 1.5px solid #74ad9b; margin-bottom: 2rem }
+.pricing { background: #d9eee2; border: 0; margin-bottom: 2rem; align-items: center; overflow: hidden }
 .pricing p { margin-top: .85rem }
-.pricing a { color: var(--pine); font-weight: 650 }
-.rates { margin: 0 }
-.rates div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: .85rem }
-.rates div + div { border-top: 1px solid #bdd6c9 }
-.rates dt { font-weight: 650; font-size: 1.15rem }
-.rates dd { margin: 0 }
-.rates strong { font: 520 2.1rem/1.15 var(--display); letter-spacing: -.045em }
-.pricing .pricing-minimum { font-size: .9rem; margin-top: .65rem }
+.pricing a { color: var(--teal); font-weight: 700 }
+.pricing-rate { border-left: 2px solid #74ad9b; padding: .5rem 0 .5rem clamp(1.5rem, 4vw, 3.5rem) }
+.pricing .rates { margin: 0; color: var(--pine); font-weight: 600 }
+.rates strong { font: 520 clamp(4.5rem, 8vw, 7rem)/.95 var(--display); letter-spacing: -.065em }
+.pricing .pricing-minimum { color: var(--muted); font-size: .95rem; margin-top: 1rem }
+.pricing .pricing-kupuna { color: var(--muted); font-size: .9rem; margin-top: .35rem }
 .faq-list { max-width: 800px; margin: 2.4rem auto 0; border-top: 1px solid var(--line) }
 .faq details { border-bottom: 1px solid var(--line); padding-block: 1.2rem }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; font-size: 1.1rem; font-weight: 650; list-style: none }
@@ -169,15 +171,19 @@ h1 em::after {
   .nav-about { display: none }
 }
 @media (max-width: 800px) {
+  :root { scroll-padding-top: 11rem }
   .header-phone-number { display: none }
   .header-phone-mobile { display: inline }
   .header-contact { white-space: nowrap }
   .wrap { width: min(89%, 590px) }
-  .site-header { flex-wrap: wrap }
-  nav { order: 3; width: 100%; justify-content: space-around }
+  .site-header { flex-wrap: wrap; padding-bottom: 0 }
+  .site-header.is-scrolled { padding-bottom: 0 }
+  nav { order: 3; position: relative; z-index: 0; width: 100%; justify-content: space-around }
+  nav::before { content: ''; position: absolute; z-index: -1; inset-block: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #e2f0e8 }
   nav a { padding-block: .5rem }
   .site-footer p { display: none }
   .hero, .approach, .about, .pricing, .contact-inner { grid-template-columns: 1fr; gap: 2rem }
+  .pricing-rate { border-left: 0; border-top: 2px solid #74ad9b; padding: 1.5rem 0 0 }
   .hero { padding-block: 2.5rem 1.6rem }
   h1 { font-size: clamp(2.75rem, 12.8vw, 4.7rem) }
   .hero-description { margin-block: 1.65rem 1.25rem }
@@ -189,7 +195,10 @@ h1 em::after {
   .contact-intro { padding: 1rem .4rem 0 }
 }
 @media (max-width: 600px) {
-  .site-header { padding-block: 1rem }
+  .site-header { padding-top: 1rem }
+  .site-header.is-scrolled { padding-top: .4rem; gap: .25rem .7rem }
+  .site-header.is-scrolled nav a { padding-block: .2rem }
+  .site-header.is-scrolled .brand-mark { width: 1.8rem }
   .brand { gap: .4rem; font-size: 1.2rem }
   .brand-light { display: block; font: 600 .84rem/1.25 'DM Sans Variable', sans-serif; letter-spacing: -.02em }
   .brand-mark { width: 2.2rem; height: auto }
@@ -206,4 +215,5 @@ h1 em::after {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   .button { transition: background .18s }
+  .site-header, .site-header .brand-mark, .site-header .header-contact { transition: padding .2s, width .2s }
 }

@@ -112,6 +112,7 @@ const business = {
           My approach
         </a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="header-contact" href="tel:+15038666935">
@@ -120,6 +121,12 @@ const business = {
         <span class="header-phone-mobile">Call Me</span>
       </a>
     </header>
+    <script>
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 80);
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+    </script>
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
@@ -300,11 +307,10 @@ const business = {
             <a href="#contact">Get in touch</a> and we’ll talk it through.
           </p>
         </div>
-        <div>
-          <dl class="rates">
-            <strong>$95</strong> / hour
-          </dl>
+        <div class="pricing-rate">
+          <p class="rates"><strong>$95</strong> / hour</p>
           <p class="pricing-minimum">First-hour minimum: $125 standard.</p>
+          <p class="pricing-kupuna">Kūpuna pricing: $75 / hour.</p>
         </div>
       </section>
 
