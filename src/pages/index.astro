@@ -126,11 +126,11 @@ const business = {
         <div class="hero-copy">
           <h1 id="hero-title">
             Tech help for
-            <em>Kauai Kūpuna</em>
+            <em>Kauai Kupuna</em>
           </h1>
           <p class="hero-description">
-            I bring friendly, patient tech support to your home on Kauai. We’ll
-            work through it together, at your pace.
+            I offer friendly, patient tech support at your home on Kauai or
+            remotely. We’ll work through it together, at your pace.
           </p>
           <a class="button" href="tel:+15038666935">
             <Icon name="phone" size={21} /> Call or text (503) 866-6935
@@ -162,7 +162,7 @@ const business = {
       >
         <div class="section-intro">
           <h2 id="services-title">What can I help you with?</h2>
-          <p>Here are a few things we can work on during a home visit.</p>
+          <p>Here are a few things we can work on together, at home or remotely.</p>
         </div>
         <div class="service-grid">
           {services.map((service) => (
@@ -186,6 +186,36 @@ const business = {
 
       <section
         class="approach wrap"
+        id="remote-support"
+        aria-labelledby="remote-support-title"
+      >
+        <div class="approach-message">
+          <h2 id="remote-support-title">Tech help wherever you are</h2>
+          <p>
+            Some technology questions can be worked through remotely, without a
+            home visit. I can help with things like email, software, and getting
+            comfortable with your devices.
+          </p>
+          <p>
+            Every new customer gets a free consultation session. Call or text me
+            to tell me what’s going on, and we’ll talk about how I can help.
+          </p>
+          <a class="button" href="tel:+15038666935">
+            <Icon name="phone" size={21} /> Call or text (503) 866-6935
+          </a>
+        </div>
+        <div class="steps">
+          <h3>How remote support works</h3>
+          <p>
+            If remote help is a good fit, we can arrange a screen-sharing session
+            or FaceTime over a phone call or text. I’ll help you get connected
+            and work through everything with you at your pace.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="approach wrap"
         id="approach"
         aria-labelledby="approach-title"
       >
@@ -193,7 +223,7 @@ const business = {
           <h2 id="approach-title">
             I'm good with technology.
             <br />
-            <em>And better with patience.</em>
+            <em>Here to help, at your pace.</em>
           </h2>
           <p>
             I have over 20 years of professional technology experience. But
@@ -224,7 +254,7 @@ const business = {
               <div>
                 <h3>We’ll find a time to meet</h3>
                 <p>
-                  We’ll arrange a home visit anywhere on Kauai.
+                  We’ll arrange a home visit on Kauai or talk about remote help.
                 </p>
               </div>
             </li>
@@ -242,6 +272,22 @@ const business = {
         </div>
       </section>
 
+      <section class="about wrap" id="about" aria-labelledby="about-title">
+        <img class="about-photo" src="/cam.avif" alt="Cam" loading="lazy" />
+        <div class="about-copy">
+          <h2 id="about-title">A little about me</h2>
+          <p>
+            Hi, I’m Cam. I’ve been working with computers since I was 7, and
+            technology has been part of my life ever since.
+          </p>
+          <p>
+            My 20 years of experience as a web developer meant staying on top of the latest
+            technology. Now I put that experience to work helping people feel
+            more comfortable with the devices and technology they use every day.
+          </p>
+        </div>
+      </section>
+
       <section
         class="pricing wrap"
         id="pricing"
@@ -250,7 +296,7 @@ const business = {
         <div>
           <h2 id="pricing-title">Home visit pricing</h2>
           <p>
-            Have a question about how long a visit might take?{" "}
+            Have a question about how long a visit might take?<br />
             <a href="#contact">Get in touch</a> and we’ll talk it through.
           </p>
         </div>
@@ -272,8 +318,8 @@ const business = {
             <h2 id="contact-title">Get in touch</h2>
             <p>
               {formEndpoint
-                ? "Call, text, or leave a message here. I’ll call you back to talk through your question or arrange a home visit."
-                : "Call or text me to ask a question or arrange a home visit."}
+                ? "Call, text, or leave a message here. I’ll call you back to talk through your question or arrange support."
+                : "Call or text me to ask a question or arrange support."}
             </p>
             <a class="button button-light" href="tel:+15038666935">
               <Icon name="phone" size={22} /> Call or text (503) 866-6935
@@ -336,7 +382,7 @@ const business = {
                   data-sitekey="0x4AAAAAAGyWQ_oNBQ1V9CUd"
                   data-action="form_submit"
                   data-theme="light"
-                  data-size="compact"
+                  data-size="normal"
                 ></div>
               )}
               <p class="form-notice" role="alert" hidden>
