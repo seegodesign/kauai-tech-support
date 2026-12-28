@@ -1,7 +1,10 @@
 ---
 import Icon from "../components/Icon.astro";
-import IslandDesk from "../components/IslandDesk.astro";
 import "../styles/global.css";
+
+const phoneDigits = "8087553003";
+const phoneDisplay = `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`;
+const phoneHref = `tel:+1${phoneDigits}`;
 
 const formEndpoint =
   import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() ??
@@ -45,9 +48,9 @@ const services = [
 const business = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Cam's Kauai Tech Support",
+  name: "Kauai Tech Support",
   url: "https://kauaitechsupport.com",
-  telephone: "+1-503-866-6935",
+  telephone: `+1${phoneDigits}`,
   description:
     "Friendly, patient, in-person tech support with over 20 years of professional technology experience. Home visits throughout Kauai.",
   areaServed: {
@@ -62,11 +65,11 @@ const business = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#234f46" />
-    <title>Cam's Kauai Tech Support | Friendly, Patient Help at Home</title>
+    <meta name="theme-color" content="#002c47" />
+    <title>Kauai Tech Support | In-Home Computer Help &amp; IT Services</title>
     <meta
       name="description"
-      content="Friendly, patient tech help at your home on Kauai. Computers, phones, Wi-Fi, printers, and more. Over 20 years of experience. Call or text (503) 866-6935."
+      content="Get friendly, in-home tech support on Kauai. Help with computers, phones, tablets, Wi-Fi, printers, and more. Special discounted rates for kūpuna."
     />
     <link rel="canonical" href="https://kauaitechsupport.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -97,14 +100,11 @@ const business = {
       <a class="brand" href="#" aria-label="Kauai Tech Support home">
         <img
           class="brand-mark"
-          src="/favicon.svg"
+          src="/logo.svg"
           alt=""
-          width="48"
-          height="48"
+          width="200"
+          height="73"
         />
-        <span>
-          Cam's Kauai <span class="brand-light">Tech Support</span>
-        </span>
       </a>
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
@@ -115,36 +115,51 @@ const business = {
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="tel:+15038666935">
+      <a class="header-contact" href={phoneHref} aria-label={`Call ${phoneDisplay}`}>
         <Icon name="phone" size={17} />
-        <span class="header-phone-number">(503) 866-6935</span>
-        <span class="header-phone-mobile">Call Me</span>
+        <span class="header-phone-number">{phoneDisplay}</span>
       </a>
     </header>
     <script>
       const header = document.querySelector<HTMLElement>(".site-header");
-      const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 80);
-      updateHeader();
-      window.addEventListener("scroll", updateHeader, { passive: true });
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
+      const sections = navLinks.map((link) => ({
+        link,
+        section: document.getElementById(link.hash.slice(1)),
+      }));
+      const updateNavigation = () => {
+        header?.classList.toggle("is-scrolled", window.scrollY > 80);
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        let active = sections.filter(({ section }) => section && section.getBoundingClientRect().top <= offset + 1).at(-1);
+        if (atBottom) active = sections.at(-1);
+        sections.forEach(({ link }) => {
+          if (link === active?.link) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      updateNavigation();
+      window.addEventListener("scroll", updateNavigation, { passive: true });
+      window.addEventListener("resize", updateNavigation);
     </script>
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">
-            Tech help for
-            <em>Kauai Kupuna</em>
+            Trusted In-Home Tech Support &amp; Computer Help on <em>Kauaʻi</em>
           </h1>
           <p class="hero-description">
-            I offer friendly, patient tech support at your home on Kauai or
-            remotely. We’ll work through it together, at your pace.
+            Friendly, patient, and personalized help with computers, smartphones,
+            tablets, Wi-Fi, and everyday technology. Serving kūpuna, families,
+            and small businesses across Kauaʻi.
           </p>
-          <a class="button" href="tel:+15038666935">
-            <Icon name="phone" size={21} /> Call or text (503) 866-6935
+          <a class="button" href={phoneHref}>
+            <Icon name="phone" size={21} /> Call or text {phoneDisplay}
           </a>
         </div>
         <div class="hero-art">
-          <IslandDesk />
+          <img class="island-desk" src="/hero-art.svg" alt="A laptop and cup of coffee overlooking the Kauaʻi coastline" width="1200" height="1080" />
         </div>
       </section>
 
@@ -154,7 +169,7 @@ const business = {
             <Icon name="pin" size={19} /> Serving all of Kauai
           </span>
           <span>
-            <Icon name="heart" size={19} /> Patient help for seniors
+            <Icon name="heart" size={19} /> Patient help with frustrating issues
           </span>
           <span>
             <Icon name="badge" size={19} /> 20+ years of tech experience
@@ -184,7 +199,7 @@ const business = {
         </div>
         <p class="service-footnote">
           Don’t see your issue here?{" "}
-          <a href="tel:+15038666935">
+          <a href={phoneHref}>
             Call or text me <span aria-hidden="true">↗</span>
           </a>{" "}
           — let’s talk it through.
@@ -207,8 +222,8 @@ const business = {
             Every new customer gets a free consultation session. Call or text me
             to tell me what’s going on, and we’ll talk about how I can help.
           </p>
-          <a class="button" href="tel:+15038666935">
-            <Icon name="phone" size={21} /> Call or text (503) 866-6935
+          <a class="button" href={phoneHref}>
+            <Icon name="phone" size={21} /> Call or text {phoneDisplay}
           </a>
         </div>
         <div class="steps">
@@ -228,7 +243,7 @@ const business = {
       >
         <div class="approach-message">
           <h2 id="approach-title">
-            I'm good with technology.
+            Technology Generalist
             <br />
             <em>Here to help, at your pace.</em>
           </h2>
@@ -354,7 +369,7 @@ const business = {
           </details>
           <details>
             <summary>How do I get started?</summary>
-            <p>Call or text me at <a href="tel:+15038666935">(503) 866-6935</a>, or use the contact form below. We’ll talk through what you need and arrange a time to help.</p>
+            <p>Call or text me at <a href={phoneHref}>{phoneDisplay}</a>, or use the contact form below. We’ll talk through what you need and arrange a time to help.</p>
           </details>
         </div>
       </section>
@@ -372,19 +387,18 @@ const business = {
                 ? "Call, text, or leave a message here. I’ll call you back to talk through your question or arrange support."
                 : "Call or text me to ask a question or arrange support."}
             </p>
-            <a class="button button-light" href="tel:+15038666935">
-              <Icon name="phone" size={22} /> Call or text (503) 866-6935
+            <a class="button button-light" href={phoneHref}>
+              <Icon name="phone" size={22} /> Call or text {phoneDisplay}
             </a>
           </div>
-          <form action={formEndpoint} method="post">
+          <form action={formEndpoint} method="post" data-phone={phoneDisplay}>
             <div class="form-success" role="status" tabindex="-1" hidden>
               <h3>Thanks for reaching out!</h3>
               <p>Your message has been received. I’ll be in touch soon.</p>
             </div>
             {!formEndpoint && (
               <p class="form-notice">
-                Online messages are unavailable. Please call or text (503)
-                866-6935.
+                Online messages are unavailable. Please call or text {phoneDisplay}.
               </p>
             )}
             <fieldset disabled={!formEndpoint}>
@@ -438,7 +452,7 @@ const business = {
               )}
               <p class="form-notice" role="alert" hidden>
                 Please complete the security check before sending. If it doesn’t
-                load, call or text (503) 866-6935.
+                load, call or text {phoneDisplay}.
               </p>
               <button class="button" type="submit">
                 Send message <Icon name="arrow" size={20} />
@@ -462,12 +476,13 @@ const business = {
               const fieldset = form.querySelector<HTMLFieldSetElement>("fieldset")!;
               const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
               const originalButton = button.innerHTML;
+              const phone = form.dataset.phone;
               form.addEventListener("submit", async (event) => {
                 event.preventDefault();
                 notice.hidden = false;
                 const data = new FormData(form);
                 if (!data.get("cf-turnstile-response")) {
-                  notice.textContent = "Please complete the security check before sending. If it doesn’t load, call or text (503) 866-6935.";
+                  notice.textContent = `Please complete the security check before sending. If it doesn’t load, call or text ${phone}.`;
                   widget.scrollIntoView({ block: "center" });
                   return;
                 }
@@ -490,7 +505,7 @@ const business = {
                   success.hidden = false;
                   success.focus();
                 } catch {
-                  notice.textContent = "We couldn’t confirm that your message was sent. Please try again or call or text (503) 866-6935.";
+                  notice.textContent = `We couldn’t confirm that your message was sent. Please try again or call or text ${phone}.`;
                   notice.hidden = false;
                   const turnstile = (window as Window & { turnstile?: { reset: (element: HTMLElement) => void } }).turnstile;
                   if (widget instanceof HTMLElement && turnstile) turnstile.reset(widget);
@@ -505,10 +520,10 @@ const business = {
     </main>
     <footer class="site-footer wrap">
       <a class="footer-brand" href="#">
-        Cam's Kauai Tech Support
+        Kauai Tech Support
       </a>
       <p>A little patience goes a long way.</p>
-      <span>© {new Date().getFullYear()} Kauai Tech Support</span>
+      <span>© {new Date().getFullYear()} Kauai Tech Support, a DBA of Seego Design, LLC</span>
     </footer>
   </body>
 </html>
