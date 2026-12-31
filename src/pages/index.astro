@@ -103,6 +103,13 @@ const business = {
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '2737310856424798');
       fbq('track', 'PageView');
+      function trackContact() {
+        try { if (typeof window.fbq === 'function') window.fbq('track', 'Contact'); } catch (_) {}
+      }
+      document.addEventListener('click', function(event) {
+        if (event.target instanceof Element && event.target.closest('a[href^="tel:"]')) trackContact();
+      });
+      document.addEventListener('contact-form-success', trackContact);
     </script>
     <!-- End Meta Pixel Code -->
   </head>
@@ -519,6 +526,7 @@ const business = {
                   fieldset.hidden = true;
                   success.hidden = false;
                   success.focus();
+                  document.dispatchEvent(new Event("contact-form-success"));
                 } catch {
                   notice.textContent = `We couldn’t confirm that your message was sent. Please try again or call or text ${phone}.`;
                   notice.hidden = false;
